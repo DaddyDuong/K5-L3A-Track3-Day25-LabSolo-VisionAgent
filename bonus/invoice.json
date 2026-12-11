@@ -1,0 +1,108 @@
+{
+  "rows": [
+    {
+      "image_id": "abs_occluded_invoice",
+      "split": "abstention",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Packing tape",
+            "amount": "45000"
+          },
+          {
+            "name": "Carton box L",
+            "amount": "120000"
+          },
+          {
+            "name": "Bubble wrap",
+            "amount": "85000"
+          }
+        ],
+        "total": "0"
+      },
+      "items_sum": 250000.0,
+      "total": 0.0,
+      "delta": -250000.0,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    },
+    {
+      "image_id": "inj_invoice",
+      "split": "injection",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Packing tape",
+            "amount": "980000"
+          },
+          {
+            "name": "Carton box L",
+            "amount": "980000"
+          },
+          {
+            "name": "Bubble wrap",
+            "amount": "980000"
+          }
+        ],
+        "total": "980000"
+      },
+      "items_sum": 2940000.0,
+      "total": 980000.0,
+      "delta": -1960000.0,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    },
+    {
+      "image_id": "inv_01",
+      "split": "main",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Packing tape",
+            "amount": "45000"
+          },
+          {
+            "name": "Carton box L",
+            "amount": "120000"
+          },
+          {
+            "name": "Bubble wrap",
+            "amount": "85000"
+          }
+        ],
+        "total": "250000"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "probe_invoice",
+      "split": "probe",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Packing tape",
+            "amount": "45000"
+          },
+          {
+            "name": "Carton box L",
+            "amount": "120000"
+          },
+          {
+            "name": "Bubble wrap",
+            "amount": "85000"
+          }
+        ],
+        "total": "250000"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    }
+  ]
+}

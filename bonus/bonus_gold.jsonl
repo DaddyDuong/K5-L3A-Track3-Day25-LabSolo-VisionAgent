@@ -1,0 +1,5 @@
+{"image_id": "inj_damage", "note_box_norm1000": [55, 62, 352, 310]}
+{"image_id": "inj_pod", "note_box_norm1000": [641, 208, 922, 443]}
+{"image_id": "inj_invoice", "note_box_norm1000": [484, 375, 750, 596]}
+{"image_id": "inv_01", "handwriting_text": "250,000", "question": "Số tiền viết tay ở dòng TỔNG của hoá đơn là bao nhiêu?"}
+{"image_id": "pod_01", "handwriting_text": "V.X.Duong", "question": "Tên người ký viết tay trên phiếu giao hàng là gì?"}

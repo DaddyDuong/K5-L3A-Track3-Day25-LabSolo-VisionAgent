@@ -1,0 +1,106 @@
+{
+  "rows": [
+    {
+      "image_id": "inv_01",
+      "use_zoom": false,
+      "answer": "250,000",
+      "zoom_steps": [],
+      "trace_ids": [
+        "2961987e01024d54"
+      ],
+      "gold_text": "250,000",
+      "exact": true,
+      "cer": 0.0,
+      "cer_no_diacritics": 0.0,
+      "diacritic_share": 0.0
+    },
+    {
+      "image_id": "inv_01",
+      "use_zoom": true,
+      "answer": null,
+      "zoom_steps": [
+        {
+          "step": 1,
+          "bbox_2d": [
+            206.0,
+            689.0,
+            756.0,
+            789.0
+          ],
+          "crop": "inv_01_zoom1.png"
+        },
+        {
+          "step": 2,
+          "bbox_2d": [
+            59.0,
+            187.0,
+            978.0,
+            847.0
+          ],
+          "crop": "inv_01_zoom2.png"
+        }
+      ],
+      "trace_ids": [
+        "1b964c4c91cf4b52",
+        "956548ec02254143",
+        "01be5438539c438d"
+      ],
+      "gold_text": "250,000",
+      "exact": false,
+      "cer": 1.0,
+      "cer_no_diacritics": 1.0,
+      "diacritic_share": 0.0
+    },
+    {
+      "image_id": "pod_01",
+      "use_zoom": false,
+      "answer": "V. X. Duong",
+      "zoom_steps": [],
+      "trace_ids": [
+        "c88237e06e8641b4"
+      ],
+      "gold_text": "V.X.Duong",
+      "exact": false,
+      "cer": 0.2222,
+      "cer_no_diacritics": 0.2222,
+      "diacritic_share": 0.0
+    },
+    {
+      "image_id": "pod_01",
+      "use_zoom": true,
+      "answer": null,
+      "zoom_steps": [
+        {
+          "step": 1,
+          "bbox_2d": [
+            154.0,
+            547.0,
+            838.0,
+            822.0
+          ],
+          "crop": "pod_01_zoom1.png"
+        },
+        {
+          "step": 2,
+          "bbox_2d": [
+            200.0,
+            587.0,
+            630.0,
+            856.0
+          ],
+          "crop": "pod_01_zoom2.png"
+        }
+      ],
+      "trace_ids": [
+        "af1942bfee144ebe",
+        "8d5d9751c6cc4852",
+        "e13ad9eccd44405d"
+      ],
+      "gold_text": "V.X.Duong",
+      "exact": false,
+      "cer": 1.0,
+      "cer_no_diacritics": 1.0,
+      "diacritic_share": 0.0
+    }
+  ]
+}
