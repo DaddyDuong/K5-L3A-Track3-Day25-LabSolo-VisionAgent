@@ -2,7 +2,7 @@
 
 - **Tên nhóm:** NhomDuong-Solo (khớp `group_name` trong `submission/group_info.json`)
 - **Level/lớp:** K5-L3A
-- **Link repo nhóm:** repo fork nộp bài của trưởng nhóm (điền link khi push lên GitHub)
+- **Link repo nhóm:** https://github.com/DaddyDuong/K5-L3A-Track3-Day25-LabSolo-VisionAgent
 - **Ghi chú:** Lab thực hiện **solo**. `submission/group_info.json` theo schema repo yêu cầu 3–4 thành viên nên có các dòng placeholder; bảng dưới đây và mục 0 của `submission/report.md` khai đúng 1 thành viên thật.
 
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
