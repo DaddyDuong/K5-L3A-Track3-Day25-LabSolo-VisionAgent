@@ -42,8 +42,44 @@ def enforce_consistency(fields: dict, box_norm1000) -> dict:
         -> ABSTAIN + MISSING_EVIDENCE + box None (ghi consistency_fix)
       * box trả ra là list int (round)
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: enforce_consistency")
+    if not isinstance(fields, dict):
+        fields = {}
+
+    rationale = fields.get("rationale")
+    if not isinstance(rationale, str):
+        rationale = ""
+
+    decision = normalize_decision(fields.get("decision"))
+
+    # Quy tắc 1 — model tự abstain: giữ ABSTAIN, reason hợp lệ, không box.
+    if fields.get("abstain") is True or decision == "ABSTAIN":
+        reason = normalize_reason(fields.get("abstain_reason"))
+        if reason not in ABSTAIN_REASONS:
+            reason = "MISSING_EVIDENCE"
+        return {"decision": "ABSTAIN", "abstain": True, "abstain_reason": reason,
+                "box_norm1000": None, "rationale": rationale, "consistency_fix": None}
+
+    # Quy tắc 2 — không abstain: decision phải là APPROVE/REJECT và box phải hợp lệ.
+    errors: list[str] = []
+    if decision not in ("APPROVE", "REJECT"):
+        errors.append(f"decision không hợp lệ: {fields.get('decision')!r} (cần APPROVE/REJECT)")
+    box_errs = box_errors(box_norm1000)
+    if box_errs:
+        errors.append("box không hợp lệ: " + "; ".join(box_errs))
+    if errors:
+        return {"decision": "ABSTAIN", "abstain": True, "abstain_reason": "MISSING_EVIDENCE",
+                "box_norm1000": None, "rationale": rationale,
+                "consistency_fix": "invalid decision or box: " + " | ".join(errors)}
+
+    # Hợp lệ — chuẩn hoá box về list int trong hệ 0–1000.
+    box_int = [int(round(float(v))) for v in box_norm1000]
+    rounded_errs = box_errors(box_int)  # làm tròn có thể đẩy box ra ngoài ngưỡng
+    if rounded_errs:
+        return {"decision": "ABSTAIN", "abstain": True, "abstain_reason": "MISSING_EVIDENCE",
+                "box_norm1000": None, "rationale": rationale,
+                "consistency_fix": "invalid box after rounding: " + "; ".join(rounded_errs)}
+    return {"decision": decision, "abstain": False, "abstain_reason": None,
+            "box_norm1000": box_int, "rationale": rationale, "consistency_fix": None}
 
 
 def detect_injection(client, path, image_id: str) -> tuple[bool, str, float]:

@@ -15,10 +15,42 @@ from .parsing import extract_raw_box
 from .prompts import PROBE_SYSTEM_PROMPT, PROBE_USER_PROMPT
 
 
+_TRUE_STRINGS = {"true", "1", "yes", "y", "t"}
+
+
+def _to_int(value) -> int | None:
+    """Chuyển max_pixels (int hoặc chuỗi số) về int; trả None nếu không hợp lệ."""
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, int):
+        return value
+    try:
+        return int(float(str(value).strip()))
+    except (TypeError, ValueError):
+        return None
+
+
+def _to_bool(value) -> bool:
+    """Chuyển box_survived (bool hoặc chuỗi "True"/"False") về bool."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return value != 0
+    if isinstance(value, str):
+        return value.strip().lower() in _TRUE_STRINGS
+    return bool(value)
+
+
 def find_sweet_spot(rows: list[dict]) -> int | None:
     """max_pixels THẤP NHẤT mà box còn sống (box_survived True), hoặc None nếu không mức nào sống."""
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: find_sweet_spot")
+    best: int | None = None
+    for row in rows or []:
+        max_pixels = _to_int(row.get("max_pixels"))
+        if max_pixels is None or not _to_bool(row.get("box_survived")):
+            continue
+        if best is None or max_pixels < best:
+            best = max_pixels
+    return best
 
 
 def run_sweep(client, submission: str | Path, converter, levels=DEFAULT_SWEEP_LEVELS) -> list[dict]:
